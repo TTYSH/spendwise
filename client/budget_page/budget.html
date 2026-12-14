@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngân sách</title>
+    <link rel="icon" href="../images/spendwise_favicon1.png" type="images/x-">
+    <link rel="stylesheet" href="./budget.css">
+    <link rel="stylesheet" href="../navbar/loader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="page-loader" class="page-loader">
+        <div class="spinner"></div>
+    </div>
+    <div id="sidebar"></div>
+
+    <!--Biểu mẫu xác nhận xóa-->
+    <div id="confirm-deletion" style="display: none;">
+        <div class="delete-box">
+            <p>Bạn có chắc muốn xóa ngân sách này?</p>
+            <div class="delete-option">
+                <button type="button">Hủy</button>
+                <button type="button">Xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings">
+        <div class="settings-header">
+            <h1 class="title">QUẢN LÝ NGÂN SÁCH</h1>
+        </div>
+        <div class="categories">
+
+            <div class="budget">
+                <div class="budget-header">
+                    <div class="budget-title">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>Ăn uống</span>
+                    </div>
+                    <div class="action-buttons" style="display: flex; gap: 8px;">
+                        <button type="button" class="adjust" data-category="Ăn uống" title="Chỉnh sửa"><i
+                                class="fa-solid fa-pencil"></i></button>
+                        <button type="button" class="delete-budget" data-category="Ăn uống" title="Xóa ngân sách"
+                            style="display: none;"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="budget-setting">
+                    <p>Chưa thiết lập ngân sách</p>
+                    <button type="button" class="setup" data-category="Ăn uống">Thiết lập ngay</button>
+                </div>
+            </div>
+
+            <div class="budget">
+                <div class="budget-header">
+                    <div class="budget-title">
+                        <i class="fa-solid fa-car"></i>
+                        <span>Di chuyển</span>
+                    </div>
+                    <div class="action-buttons" style="display: flex; gap: 8px;">
+                        <button type="button" class="adjust" data-category="Di chuyển" title="Chỉnh sửa"><i
+                                class="fa-solid fa-pencil"></i></button>
+                        <button type="button" class="delete-budget" data-category="Di chuyển" title="Xóa ngân sách"
+                            style="display: none;"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="budget-setting">
+                    <p>Chưa thiết lập ngân sách</p>
+                    <button type="button" class="setup" data-category="Di chuyển">Thiết lập ngay</button>
+                </div>
+            </div>
+
+            <div class="budget">
+                <div class="budget-header">
+                    <div class="budget-title">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Nhà cửa</span>
+                    </div>
+                    <div class="action-buttons" style="display: flex; gap: 8px;">
+                        <button type="button" class="adjust" data-category="Nhà cửa" title="Chỉnh sửa"><i
+                                class="fa-solid fa-pencil"></i></button>
+                        <button type="button" class="delete-budget" data-category="Nhà cửa" title="Xóa ngân sách"
+                            style="display: none;"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="budget-setting">
+                    <p>Chưa thiết lập ngân sách</p>
+                    <button type="button" class="setup" data-category="Nhà cửa">Thiết lập ngay</button>
+                </div>
+            </div>
+
+            <div class="budget">
+                <div class="budget-header">
+                    <div class="budget-title">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Mua sắm</span>
+                    </div>
+                    <div class="action-buttons" style="display: flex; gap: 8px;">
+                        <button type="button" class="adjust" data-category="Mua sắm" title="Chỉnh sửa"><i
+                                class="fa-solid fa-pencil"></i></button>
+                        <button type="button" class="delete-budget" data-category="Mua sắm" title="Xóa ngân sách"
+                            style="display: none;"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="budget-setting">
+                    <p>Chưa thiết lập ngân sách</p>
+                    <button type="button" class="setup" data-category="Mua sắm">Thiết lập ngay</button>
+                </div>
+            </div>
+
+            <div class="budget">
+                <div class="budget-header">
+                    <div class="budget-title">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span>Giải trí</span>
+                    </div>
+                    <div class="action-buttons" style="display: flex; gap: 8px;">
+                        <button type="button" class="adjust" data-category="Giải trí" title="Chỉnh sửa"><i
+                                class="fa-solid fa-pencil"></i></button>
+                        <button type="button" class="delete-budget" data-category="Giải trí" title="Xóa ngân sách"
+                            style="display: none;"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="budget-setting">
+                    <p>Chưa thiết lập ngân sách</p>
+                    <button type="button" class="setup" data-category="Giải trí">Thiết lập ngay</button>
+                </div>
+            </div>
+
+            <div class="budget">
+                <div class="budget-header">
+                    <div class="budget-title">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <span>Sức khỏe</span>
+                    </div>
+                    <div class="action-buttons" style="display: flex; gap: 8px;">
+                        <button type="button" class="adjust" data-category="Sức khỏe" title="Chỉnh sửa"><i
+                                class="fa-solid fa-pencil"></i></button>
+                        <button type="button" class="delete-budget" data-category="Sức khỏe" title="Xóa ngân sách"
+                            style="display: none;"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="budget-setting">
+                    <p>Chưa thiết lập ngân sách</p>
+                    <button type="button" class="setup" data-category="Sức khỏe">Thiết lập ngay</button>
+                </div>
+            </div>
+
+            <div class="budget">
+                <div class="budget-header">
+                    <div class="budget-title">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Giáo dục</span>
+                    </div>
+                    <div class="action-buttons" style="display: flex; gap: 8px;">
+                        <button type="button" class="adjust" data-category="Giáo dục" title="Chỉnh sửa"><i
+                                class="fa-solid fa-pencil"></i></button>
+                        <button type="button" class="delete-budget" data-category="Giáo dục" title="Xóa ngân sách"
+                            style="display: none;"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="budget-setting">
+                    <p>Chưa thiết lập ngân sách</p>
+                    <button type="button" class="setup" data-category="Giáo dục">Thiết lập ngay</button>
+                </div>
+            </div>
+
+            <div class="budget">
+                <div class="budget-header">
+                    <div class="budget-title">
+                        <i class="fa-solid fa-gift"></i>
+                        <span>Quà tặng</span>
+                    </div>
+                    <div class="action-buttons" style="display: flex; gap: 8px;">
+                        <button type="button" class="adjust" data-category="Quà tặng" title="Chỉnh sửa"><i
+                                class="fa-solid fa-pencil"></i></button>
+                        <button type="button" class="delete-budget" data-category="Quà tặng" title="Xóa ngân sách"
+                            style="display: none;"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="budget-setting">
+                    <p>Chưa thiết lập ngân sách</p>
+                    <button type="button" class="setup" data-category="Quà tặng">Thiết lập ngay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay" class="hidden">
+        <div id="formPopup" class="add_budget">
+            <form id="budget-form">
+                <div class="name">
+                    <h1 id="form-title">Thiết lập ngân sách</h1>
+                    <div id="name-category"><i id="form-category-icon"></i> <span id="form-category-text">Tên danh
+                            mục</span></div>
+                </div>
+                <div class="form-input">
+                    <label>Hạn mức chi tiêu (tháng)</label>
+                    <input id="amount" type="number" placeholder="Nhập số tiền" required>
+                </div>
+                <div class="bttn">
+                    <button id="cancelBtn" type="button">Hủy</button>
+                    <button type="submit">Lưu thiết lập</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="./budget.js"></script>
+    <script src="../navbar/loadSidebar.js"></script>
+</body>
+
+</html>

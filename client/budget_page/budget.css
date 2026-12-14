@@ -1,0 +1,456 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f0f0fc;
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    font-family: Inter, sans-serif;
+}
+
+.settings {
+    margin-left: var(--sidebar-width);
+    padding: 15px;
+    margin-bottom: 70px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.settings-header .title {
+    color: #6e6ee1;
+    font-family: Montserrat;
+    font-size: 36px;
+    padding-left: 10px;
+    border-left: 5px solid #151565;
+    text-shadow: 1px 1px 2px #151565;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.budget {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    padding: 20px 15px;
+    background-color: #ffffff;
+    font-size: 18px;
+    box-shadow: 0px 0px 5px 2px #e1e0e0;
+    transition: transform 0.3s;
+}
+
+.budget:hover {
+    transform: translateY(-3%);
+}
+
+.budget-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: larger;
+}
+
+.budget-title {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+i {
+    font-size: 20px;
+    line-height: 2;
+}
+
+.budget-header .budget-title i {
+    font-size: 20px;
+    color: #0000ad;
+}
+
+.setup {
+    width: 150px;
+    height: 30px;
+    border: 0.5px solid #5454dd;
+    border-radius: 5px;
+    background-color: #ffffff;
+    font-size: 16px;
+    font-weight: 550;
+    color: #6e6ee1;
+    cursor: pointer;
+}
+
+.adjust,
+.delete-budget {
+    border: 0.5px solid #f1f1fb;
+    border-radius: 50px;
+    background-color: #f1f1fb;
+    font-size: 16px;
+    font-weight: 550;
+    color: #31315f;
+    cursor: pointer;
+}
+
+.adjust:hover,
+.setup:hover {
+    border: 0.5px solid #6e6ee1;
+    background-color: #6e6ee1;
+    color: #ffffff;
+}
+
+.delete-budget:hover {
+    border: 0.5px solid #e73b55;
+    background-color: #e73b55;
+    color: #ffffff;
+}
+
+/*Form*/
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#overlay.hidden {
+    display: none;
+}
+
+#formPopup {
+    background-color: #ebebff;
+}
+
+.add_budget {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 320px;
+}
+
+#budget-form {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 24px;
+    padding: 0px 10px 24px 10px;
+    width: 100%;
+    max-width: 90vw;
+}
+
+.name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+#form-title {
+    color: #5454dd;
+    font-size: 32px;
+}
+
+#name-category {
+    color: #5454dd;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 26px;
+    font-weight: bolder;
+    justify-content: center;
+    margin: 0px;
+}
+
+.form-input {
+    display: flex;
+    flex-direction: column;
+    font-size: 18px;
+    gap: 8px;
+    width: 100%;
+    border-radius: 5px;
+}
+
+.form-input input {
+    height: 40px;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.bttn {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    gap: 10px;
+    height: 40px;
+}
+
+#budget-form button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #3c3ce4;
+    font-family: Inter;
+    color: #f0f0fc;
+    width: 200px;
+    text-align: center;
+    border-radius: 15px;
+    font-size: 19px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 10px;
+}
+
+#budget-form button:hover {
+    box-shadow: inset 0 2px 4px #0000001a;
+}
+
+#budget-form .bttn button:first-child {
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    width: 40%;
+}
+
+#budget-form .bttn button:first-child:hover {
+    background: #6e6ee167;
+    border: 1px solid #6e6ee167;
+    color: #ffffff;
+}
+
+#budget-form .bttn button:last-child:hover {
+    background: #141494;
+}
+
+/* Chi tiết ngân sách */
+.budget-setting {
+    margin-top: 15px;
+}
+
+.budget-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.budget-amounts {
+    display: flex;
+    justify-content: space-between;
+}
+
+.amount-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.amount-item .label {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.amount-item .value {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.value.spent {
+    color: #333;
+}
+
+.value.total {
+    color: #6e6ee1;
+}
+
+.progress-bar-container {
+    height: 10px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.5s ease;
+}
+
+.budget-status {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #555;
+    padding-top: 10px;
+    border-top: 1px dashed #ddd;
+}
+
+.budget-status .remaining {
+    font-size: 14px;
+}
+
+.budget-status .daily-avg span {
+    color: #1D8B6E;
+    font-weight: 600;
+}
+
+/* Định dạng confirm deletion */
+#confirm-deletion {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+#confirm-deletion > div {
+    background-color: #ebebff;
+    padding: 20px 15px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    transform: scale(0.8);
+    animation: popUp 0.3s ease forwards;
+    width: 95%;
+}
+
+#confirm-deletion p {
+    font-size: 20px;
+    font-weight: 600;
+    font-family: Montserrat;
+    color: #08083c;
+    margin: 0;
+}
+
+.delete-option {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    justify-content: center;
+}
+
+.delete-option button {
+    width: 100px;
+    height: 35px;
+    font-size: 16px;
+    font-family: Montserrat;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#confirm-deletion .delete-option button:first-child {
+    background: #ffffff;
+    color: #08083c;
+    border: 1px solid #08083c;
+}
+
+#confirm-deletion .delete-option button:first-child:hover {
+    background: #e6e6f2;
+}
+
+#confirm-deletion .delete-option button:last-child {
+    background: #e73b55;
+    color: #ffffff;
+    border: none;
+}
+
+#confirm-deletion .delete-option button:last-child:hover {
+    background: #d02a42;
+    box-shadow: inset 0 2px 4px #0000001a;
+}
+
+/* Animation popup */
+@keyframes popUp {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* --- RESPONSIVE --- */
+@media screen and (min-width: 768px) {
+    .settings {
+        padding: 24px;
+        margin-bottom: 0;
+    }
+    .settings-header {
+        flex-direction: row;
+        align-items: center;
+    }
+    .settings-header .title {
+        font-size: 50px;
+    }
+    .categories {
+        margin-left: 24px;
+        margin-right: 24px;
+        gap: 28px;
+    }
+    .budget {
+        padding: 30px 24px;
+    }
+    #budget-form {
+        width: 400px;
+    }
+    .name {
+        width: 300px;
+    }
+    .form-input {
+        width: 90%;
+    }
+    .bttn {
+        width: 90%;
+    }
+    #confirm-deletion > div {
+        width: auto;
+        padding: 20px 30px;
+    }
+    .delete-option button {
+        width: 120px;
+        font-size: 18px;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

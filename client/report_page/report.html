@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo</title>
+    <link rel="icon" href="../images/spendwise_favicon1.png">
+    <link rel="stylesheet" href="./report.css">
+    <link rel="stylesheet" href="../navbar/sidebar.css">
+    <link rel="stylesheet" href="../navbar/loader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="page-loader" class="page-loader">
+        <div class="spinner"></div>
+    </div>
+    <div id="sidebar"></div>
+    <div class="report">
+        <div class="header">
+            <div class="title">
+                <h1>Báo cáo chi tiêu</h1>
+                <p>Phân tích chi tiết thói quen chi tiêu của bạn</p>
+            </div>
+            <div class="month-picker-wrapper">
+                <div id="month-display"><i class="fa-regular fa-calendar" style="margin-right: 8px;"></i>Tháng ...</div>
+                <input type="month" id="opt" onclick="this.showPicker()">
+            </div>
+        </div>
+        <div class="content">
+            <div class="card">
+                <div class="small-card" id="card-1">
+                    <p class="title-card">
+                        <span class="icon arrowdown-svg">
+                            <i class="fa-sharp fa-solid fa-arrow-trend-down"></i>
+                        </span>
+                        Tổng chi tiêu
+                    </p>
+                    <p class="value-card">
+                        <span id="cash">0</span>đ
+                    </p>
+                    <p class="note chitieu">
+                        +<span class="value-note">0</span>% so với tháng trước
+                    </p>
+                </div>
+                <div class="small-card" id="card-2">
+                    <p class="title-card">
+                        <span class="icon arrowup-svg">
+                            <i class="fa fa-calendar" aria-hidden="true"></i>
+                        </span>
+                        Trung bình ngày
+                    </p>
+                    <p class="value-card">
+                        <span id="cash">0</span>đ
+                    </p>
+                    <p class="note trungbinh">
+                        -<span class="value-note">0</span>% so với tháng trước
+                    </p>
+                </div>
+                <div class="small-card" id="card-3">
+                    <p class="title-card">
+                        <span class="icon trophy-svg">
+                            <i class="fa fa-trophy" aria-hidden="true"></i>
+                        </span>
+                        Danh mục lớn nhất
+                    </p>
+                    <p class="value-card">
+                        <span id="cash">...</span>
+                    </p>
+                    <p class="note danhmuc">
+                        Chiếm <span class="value-note">0</span>% tổng chi tiêu
+                    </p>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <div class="trend-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>Xu hướng chi tiêu</h3>
+                            <p>Biến động chi tiêu trong 4 tuần qua</p>
+                        </div>
+                        <div class="card-options">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </div>
+                    </div>
+                    <div class="trend-chart-wrapper">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+                <div class="allocation-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>Phân bổ danh mục</h3>
+                            <p>Top 4 danh mục chi tiêu cao nhất</p>
+                        </div>
+                        <div class="card-options">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                    </div>
+                    <div class="allocation-list" id="allocationList">
+                        <!--Thanh tiến trình-->
+                    </div>
+                </div>
+            </div>
+            <div class="transaction-table-card">
+                <div class="table-card-header">
+                    <h3>Chi tiết giao dịch</h3>
+                </div>
+                <div class="transaction-table">
+                    <div class="table-header">
+                        <div class="col-date">Thời gian</div>
+                        <div class="col-cat">Danh mục</div>
+                        <div class="col-amount">Số tiền</div>
+                        <div class="col-note">Ghi chú</div>
+                    </div>
+                    <div id="transactionList" class="table-body">
+                        <!-- Chi tiết giao dịch -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../navbar/loadSidebar.js"></script>
+    <script src="./report.js"></script>
+</body>
+
+</html>
